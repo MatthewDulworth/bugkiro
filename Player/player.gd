@@ -5,25 +5,25 @@ extends CharacterBody2D
 # Move State
 # -----------------------------------------------
 @export_category("Move")
-@export var max_speed: float = 800
-@export var ground_accel: float = 4_000
-@export var ground_deccel: float = 6_000
-@export var turn_mult: float = 3
+@export var max_speed: float = 1_000
+@export var ground_accel: float = 20_000
+@export var ground_deccel: float = 24_000
+@export var turn_mult: float = 1.5
 
 
 # -----------------------------------------------
 # Jump State
 # -----------------------------------------------
 @export_category("Jump")
-@export var max_jump_height: float = 512
-@export var min_jump_height: float = 128
-@export var time_to_apex: float = 0.5
+@export var max_jump_height: float = 440
+@export var min_jump_height: float = 96
+@export var time_to_apex: float = 0.38
 
-@export var fall_mult: float = 1
+@export var fall_mult: float = 1.2
 @export var max_fall_speed: float = 2_000
 
-@export var coyote_time: float = 0.2
-@export var jump_buffer_time: float = 0.4
+@export var coyote_time: float = 0.08
+@export var jump_buffer_time: float = 0.1
 
 @onready var _gravity = 2 * max_jump_height / (time_to_apex * time_to_apex)
 @onready var _jump_velocity = _gravity * time_to_apex
@@ -38,7 +38,7 @@ var _jump_released = false
 # Combat State
 # -----------------------------------------------
 @export_category("Combat")
-@export var deflect_time: float = 0.5
+@export var deflect_time: float = 0.3
 @export var attack_damage: float = 10
 @export var vitality: Vitality
 
@@ -91,7 +91,13 @@ func _handle_jump(delta: float) -> void:
 		_coyote_timer.stop()
 	
 	if !is_on_floor():
-		var grav = _gravity if not _jump_released or velocity.y >= 0 else _release_gravity
+		var grav: float
+		if velocity.y > 0:
+			grav = _gravity * fall_mult
+		elif _jump_released:
+			grav = _release_gravity
+		else:
+			grav = _gravity
 		velocity.y = move_toward(velocity.y, max_fall_speed, grav * delta)
 
 
