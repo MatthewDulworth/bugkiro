@@ -2,12 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://b5wr4m10pn3xw" path="res://icon.svg" id="1_3qydi"]
 [ext_resource type="Script" uid="uid://d4ff3k33he6ci" path="res://Player/player.gd" id="1_q3lat"]
+[ext_resource type="Script" uid="uid://bi2m1hjcdql0t" path="res://Vitality/vitality.gd" id="2_tok1r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2oisu"]
 size = Vector2(128, 128)
 
-[node name="Player" type="CharacterBody2D" unique_id=1669660616]
+[node name="Player" type="CharacterBody2D" unique_id=1669660616 node_paths=PackedStringArray("vitality")]
 script = ExtResource("1_q3lat")
+vitality = NodePath("Vitality")
+
+[node name="Vitality" type="Node" parent="." unique_id=722018200]
+script = ExtResource("2_tok1r")
+posture_regen_floor = 20.0
+metadata/_custom_type_script = "uid://bi2m1hjcdql0t"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1217159378]
 texture = ExtResource("1_3qydi")
