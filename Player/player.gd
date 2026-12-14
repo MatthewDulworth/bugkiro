@@ -49,17 +49,29 @@ var deflecting_in_dir := 0
 # Physics
 # -----------------------------------------------
 func _physics_process(delta: float) -> void:
-	
-	# Horizontal movement
+	_handle_move(delta)
+	_handle_jump(delta)
+	move_and_slide()
+
+# -----------------------------------------------
+# Move
+# -----------------------------------------------
+func _handle_move(delta: float) -> void:
 	var dir = Input.get_axis("ui_left", "ui_right")
 	var target_speed = dir * max_speed
 	var accel = ground_accel if dir else ground_deccel
+	
 	var turning = dir != 0 and velocity.x != 0 and sign(dir) != sign(velocity.x)
 	if turning:
 		accel *= turn_mult
-	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
 	
-	# Vertical movement
+	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
+
+
+# -----------------------------------------------
+# Jump
+# -----------------------------------------------
+func _handle_jump(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		_jump_buffer_timer.start(jump_buffer_time)
 		_jump_released = false
@@ -81,8 +93,7 @@ func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		var grav = _gravity if not _jump_released or velocity.y >= 0 else _release_gravity
 		velocity.y = move_toward(velocity.y, max_fall_speed, grav * delta)
-	
-	move_and_slide()
+
 
 # -----------------------------------------------
 # Helpers

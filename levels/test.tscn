@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://edp7umjxjom7"]
+
+[ext_resource type="PackedScene" uid="uid://bn1qoa6lmnsfo" path="res://terrain/whitebox.tscn" id="1_72lju"]
+[ext_resource type="PackedScene" uid="uid://cq8q4bntaofog" path="res://player/Player.tscn" id="2_lkjt4"]
+
+[node name="Test" type="Node2D" unique_id=1807605470]
+
+[node name="Terrain" type="Node2D" parent="." unique_id=323261794]
+
+[node name="Whitebox" parent="Terrain" unique_id=1097064719 instance=ExtResource("1_72lju")]
+position = Vector2(-329, 646)
+box_size = Vector2(2000, 64)
+
+[node name="Whitebox4" parent="Terrain" unique_id=901213009 instance=ExtResource("1_72lju")]
+position = Vector2(-416, -32)
+box_size = Vector2(2000, 64)
+
+[node name="Whitebox2" parent="Terrain" unique_id=87068206 instance=ExtResource("1_72lju")]
+position = Vector2(-41, -618)
+box_size = Vector2(64, 2000)
+
+[node name="Whitebox3" parent="Terrain" unique_id=1235698026 instance=ExtResource("1_72lju")]
+position = Vector2(1132, -676)
+box_size = Vector2(64, 2000)
+
+[node name="Player" parent="." unique_id=1669660616 instance=ExtResource("2_lkjt4")]
+position = Vector2(98, 581)
