@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cp5f08vvkeb0s"]
+
+[ext_resource type="Script" uid="uid://bi2m1hjcdql0t" path="res://Vitality/vitality.gd" id="1_qkh0v"]
+
+[node name="VitTest" type="Node2D" unique_id=543413586]
+
+[node name="Node" type="Node" parent="." unique_id=1094110946]
+script = ExtResource("1_qkh0v")

@@ -25,30 +25,30 @@ signal posture_damaged
 func _ready() -> void:
 	set_process(false)
 	_posture_regen_timer = Timer.new()
-	add_child(_posture_regen_timer)
+	_posture_regen_timer.autostart = false
+	_posture_regen_timer.one_shot = true
 	_posture_regen_timer.timeout.connect(_start_regen)
 	
+	add_child(_posture_regen_timer)
+
 func _process(delta: float) -> void:
 	var percent_health = health / max_health
+	
 	var regen_mult = percent_health
 	if percent_health < 0.25: regen_mult = posture_regen_floor
 	if percent_health > 0.75: regen_mult = 1
 	
-	posture += posture_regen * regen_mult * delta
-	posture = min(max_posture, posture)
-	
+	heal_posture(posture_regen * regen_mult * delta)
+	if posture == max_posture: set_process(false)
+
 func _start_regen() -> void:
 	set_process(true)
-	
-	
-func _unhandled_input(event: InputEvent) -> void:
-	print(event.is_released())
 
 # -----------------------------------------------
 # Take Damage
 # -----------------------------------------------
 func take_damage(health_damage: float, posture_damage: float) -> void:
-	if (health > 0):
+	if health > 0:
 		health = max(0, health - health_damage) 
 		health_damaged.emit()
 		
@@ -56,7 +56,7 @@ func take_damage(health_damage: float, posture_damage: float) -> void:
 			death.emit()
 			return
 	
-	if (posture > 0):
+	if posture > 0:
 		posture = max(0, health - posture_damage) 
 		posture_damaged.emit()
 		
@@ -70,9 +70,9 @@ func take_damage(health_damage: float, posture_damage: float) -> void:
 # Heal
 # -----------------------------------------------
 func heal_health(amount: float) -> void:
-	if (health < max_health):
+	if health < max_health:
 		health = min(health + amount, max_health)
 
 func heal_posture(amount: float) -> void:
-	if (posture < max_health):
+	if posture < max_health:
 		posture = min(posture + amount, max_posture)
