@@ -25,7 +25,6 @@ signal posture_damaged
 func _ready() -> void:
 	set_process(false)
 	_posture_regen_timer = Timer.new()
-	_posture_regen_timer.autostart = false
 	_posture_regen_timer.one_shot = true
 	_posture_regen_timer.timeout.connect(_start_regen)
 	
