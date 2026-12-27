@@ -1,0 +1,206 @@
+extends CharacterBody2D
+
+# -----------------------------------------------
+# Nodes
+# -----------------------------------------------
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var deflect_sprite: Sprite2D = $DeflectSprite
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var collision: CollisionShape2D = $CollisionShape2D
+@onready var vitality: Vitality = $Vitality
+@onready var camera: Camera2D = $Camera2D
+
+# -----------------------------------------------
+# Move State
+# -----------------------------------------------
+@export_category("Move")
+@export var max_speed: float = 1_000
+@export var ground_accel: float = 20_000
+@export var ground_deccel: float = 24_000
+@export var turn_mult: float = 1.5
+@export_enum("Left:-1", "Right:1") var facing: int = 1
+
+@export var curl_air_max_speed: float = 500
+@export var curl_air_accel: float = 5_000
+@export var curl_air_deccel: float = 6_000
+
+# -----------------------------------------------
+# Jump State
+# -----------------------------------------------
+@export_category("Jump")
+@export var max_jump_height: float = 440
+@export var min_jump_height: float = 96
+@export var time_to_apex: float = 0.38
+
+@export var fall_mult: float = 1.2
+@export var max_fall_speed: float = 2_000
+
+@export var coyote_time: float = 0.08
+@export var jump_buffer_time: float = 0.1
+
+@onready var _gravity = 2 * max_jump_height / (time_to_apex * time_to_apex)
+@onready var _jump_velocity = _gravity * time_to_apex
+@onready var _release_gravity = _jump_velocity * _jump_velocity / (2 * min_jump_height)
+
+var _jump_released = false
+
+@onready var _jump_buffer_timer := _add_physics_timer()
+@onready var _coyote_timer := _add_physics_timer()
+
+# -----------------------------------------------
+# Curl State
+# -----------------------------------------------
+var _curled = false
+
+@onready var base_roll_speed: float = 1_500
+
+# -----------------------------------------------
+# Combat State
+# -----------------------------------------------
+@export_category("Combat")
+@export var deflect_active: float = 0.25
+@export var deflect_cooldown: float = 0.25
+@export var attack_damage: float = 10
+@export var deflect_posture_damage: float = 10
+@export var show_deflect_dir: bool = true
+
+var _deflect_dir: Vector2 = Vector2.ZERO
+
+@onready var _deflect_cooldown_timer = _add_physics_timer()
+@onready var _deflect_timer = _add_physics_timer(func(): _deflect_cooldown_timer.start(deflect_cooldown))
+
+# -----------------------------------------------
+# Timers
+# -----------------------------------------------
+func _add_physics_timer(callback: Callable = Callable()) -> Timer:
+	var timer = Timer.new()
+	timer.one_shot = true
+	timer.process_callback = Timer.TIMER_PROCESS_PHYSICS
+	
+	if callback.is_valid():
+		timer.timeout.connect(callback)
+
+	add_child(timer)
+	return timer
+
+# ------------------------------------------------------------------------------
+# Input
+# ------------------------------------------------------------------------------
+const Dirs: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down"]
+var _HELD_DIRECTIONS: Array[StringName] = []
+
+const DirToVector := {
+	&"move_left": Vector2.LEFT,
+	&"move_right": Vector2.RIGHT,
+	&"move_up": Vector2.UP,
+	&"move_down": Vector2.DOWN,
+}
+
+func _current_deflect_dir() -> Vector2:
+	if _HELD_DIRECTIONS.size() <= 0:
+		return Vector2.ZERO
+	else:
+		return DirToVector[_HELD_DIRECTIONS[-1]]
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Remove dirs that aren't held
+	_HELD_DIRECTIONS = _HELD_DIRECTIONS.filter(func(dir): return event.is_action_pressed(dir))
+	# Add dirs that are held
+	for dir in Dirs:
+		if not _HELD_DIRECTIONS.has(dir) and event.is_action_pressed(dir):
+			_HELD_DIRECTIONS.push_back(dir)
+
+# ------------------------------------------------------------------------------
+# Physics
+# ------------------------------------------------------------------------------
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("curl"):
+		animation_player.play("Curl")
+		_curled = true
+		
+		if _deflect_cooldown_timer.time_left == 0 and _deflect_timer.time_left == 0:
+			var x = Input.get_axis("move_left", "move_right")
+			var y = Input.get_axis("move_down", "move_up")
+			_deflect_dir = Vector2(x, y)
+			
+			_deflect_timer.start(deflect_active)
+			_show_deflect_effect(_deflect_dir)
+
+	elif Input.is_action_just_released("curl"):
+		_curled = false
+		animation_player.play("RESET")
+	
+	_handle_move(delta)
+	_handle_jump(delta)
+	move_and_slide()
+
+func _show_deflect_effect(dir: Vector2):
+	deflect_sprite.position = Vector2(dir.x, dir.y - 32)
+	print (deflect_sprite.position)
+	deflect_sprite.modulate.a = 100
+	deflect_sprite.visible = true
+	var tween = create_tween()
+	tween.tween_interval(deflect_active / 2)
+	tween.tween_property(deflect_sprite, "modulate:a", 0.0, deflect_active / 2)
+	tween.tween_callback(deflect_sprite.hide) 
+
+# -----------------------------------------------
+# Move
+# -----------------------------------------------
+func _handle_move(delta: float) -> void:
+	var dir := int(Input.get_axis("move_left", "move_right"))
+	
+	# Sprite facing direction
+	if dir != 0 and facing != dir:
+		sprite.scale.x *= -1
+		sprite.position.x *= -1
+		facing = dir
+	
+	var max_s = max_speed
+	var accel = ground_accel if dir else ground_deccel
+	
+	if _curled and is_on_floor():
+		max_s = 0
+	elif _curled and !is_on_floor():
+		max_s = curl_air_max_speed
+		accel = curl_air_accel if dir else curl_air_deccel
+	
+	var target_speed = dir * max_s
+	var turning = dir != 0 and velocity.x != 0 and sign(dir) != sign(velocity.x)
+	if turning:
+		accel *= turn_mult
+	
+	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
+
+
+# -----------------------------------------------
+# Jump
+# -----------------------------------------------
+func _handle_jump(delta: float) -> void:
+	if Input.is_action_just_pressed("jump") and not _curled:
+		_jump_buffer_timer.start(jump_buffer_time)
+		_jump_released = false
+	
+	if Input.is_action_just_released("jump"):
+		_jump_released = true
+		
+	if is_on_floor():
+		_coyote_timer.start(coyote_time)
+		
+	var buffered_jump = is_on_floor() and _jump_buffer_timer.time_left > 0
+	var coyote_jump = !is_on_floor() and _coyote_timer.time_left > 0 and _jump_buffer_timer.time_left > 0
+	
+	if buffered_jump or coyote_jump:
+		velocity.y = -1 * _jump_velocity
+		_jump_buffer_timer.stop()
+		_coyote_timer.stop()
+	
+	if !is_on_floor():
+		var grav: float
+		if velocity.y > 0:
+			grav = _gravity * fall_mult
+		elif _jump_released:
+			grav = _release_gravity
+		else:
+			grav = _gravity
+		velocity.y = move_toward(velocity.y, max_fall_speed, grav * delta)

@@ -1,27 +1,58 @@
 [gd_scene format=3 uid="uid://edp7umjxjom7"]
 
 [ext_resource type="PackedScene" uid="uid://bn1qoa6lmnsfo" path="res://terrain/whitebox.tscn" id="1_72lju"]
-[ext_resource type="PackedScene" uid="uid://cq8q4bntaofog" path="res://player/Player.tscn" id="2_lkjt4"]
+[ext_resource type="PackedScene" uid="uid://cq8q4bntaofog" path="res://actors/player/Player.tscn" id="2_lkjt4"]
 
 [node name="Test" type="Node2D" unique_id=1807605470]
 
 [node name="Terrain" type="Node2D" parent="." unique_id=323261794]
 
-[node name="Whitebox" parent="Terrain" unique_id=1097064719 instance=ExtResource("1_72lju")]
-position = Vector2(-329, 646)
+[node name="Whitebox5" parent="Terrain" unique_id=1097064719 instance=ExtResource("1_72lju")]
+position = Vector2(5440, 1636)
+rotation = 1.5707964
+box_size = Vector2(64, 2000)
+
+[node name="Whitebox8" parent="Terrain" unique_id=2136305612 instance=ExtResource("1_72lju")]
+position = Vector2(7141, 637)
+box_size = Vector2(3000, 64)
+
+[node name="Whitebox" parent="Terrain" unique_id=1326246606 instance=ExtResource("1_72lju")]
+position = Vector2(-248, 636)
 box_size = Vector2(2000, 64)
+
+[node name="Whitebox10" parent="Terrain" unique_id=183772190 instance=ExtResource("1_72lju")]
+position = Vector2(2745, 342)
+box_size = Vector2(2000, 64)
+
+[node name="Whitebox11" parent="Terrain" unique_id=932320906 instance=ExtResource("1_72lju")]
+position = Vector2(3679, -342)
+box_size = Vector2(2000, 64)
+
+[node name="Whitebox9" parent="Terrain" unique_id=1949952700 instance=ExtResource("1_72lju")]
+position = Vector2(305, -1457)
+box_size = Vector2(800, 2000)
 
 [node name="Whitebox4" parent="Terrain" unique_id=901213009 instance=ExtResource("1_72lju")]
-position = Vector2(-416, -32)
-box_size = Vector2(2000, 64)
+position = Vector2(-235, -1295)
+box_size = Vector2(10000, 64)
 
 [node name="Whitebox2" parent="Terrain" unique_id=87068206 instance=ExtResource("1_72lju")]
-position = Vector2(-41, -618)
+position = Vector2(-250, -1302)
+box_size = Vector2(64, 2000)
+
+[node name="Whitebox6" parent="Terrain" unique_id=1265742181 instance=ExtResource("1_72lju")]
+position = Vector2(5442, 1693)
+rotation = -2.0943952
 box_size = Vector2(64, 2000)
 
 [node name="Whitebox3" parent="Terrain" unique_id=1235698026 instance=ExtResource("1_72lju")]
-position = Vector2(1132, -676)
+position = Vector2(1720, 692)
+rotation = -1.0471976
+box_size = Vector2(64, 2000)
+
+[node name="Whitebox7" parent="Terrain" unique_id=475326169 instance=ExtResource("1_72lju")]
+position = Vector2(9693, -1289)
 box_size = Vector2(64, 2000)
 
 [node name="Player" parent="." unique_id=1669660616 instance=ExtResource("2_lkjt4")]
-position = Vector2(98, 581)
+position = Vector2(2, 634)
