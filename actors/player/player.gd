@@ -9,7 +9,7 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Flipper/Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var vitality: Vitality = $Vitality
-@onready var camera: Camera2D = $Camera2D
+@onready var camera_follow_point = $CameraFollow
 
 # -----------------------------------------------
 # Move State
@@ -67,8 +67,34 @@ var _curled = false
 
 var _deflect_dir: Vector2 = Vector2.ZERO
 
+
+# -----------------------------------------------
+# Camera
+# -----------------------------------------------
 @onready var _deflect_cooldown_timer = _add_physics_timer()
 @onready var _deflect_timer = _add_physics_timer(func(): _deflect_cooldown_timer.start(deflect_cooldown))
+
+@export_category("Camera")
+@export var look_ahead: float = 140
+@export var look_ahead_speed: float = 600  # px/sec
+
+func _update_look_ahead(delta: float) -> void:
+	camera_follow_point.position.x = move_toward(
+		camera_follow_point.position.x,
+		facing * look_ahead,
+		look_ahead_speed * delta
+	)
+	
+# ------------------------------------------------------------------------------
+# Ready
+# ------------------------------------------------------------------------------
+func _ready() -> void:
+	sprite_flipper.scale.x = facing
+	var camera = get_parent().get_node_or_null("Camera")
+	if camera:
+		camera_follow_point.position.x = facing * look_ahead
+		camera_follow_point.remote_path = camera_follow_point.get_path_to(camera)
+		camera.reset_smoothing()
 
 # -----------------------------------------------
 # Timers
@@ -133,6 +159,7 @@ func _physics_process(delta: float) -> void:
 	
 	_handle_move(delta)
 	_handle_jump(delta)
+	_update_look_ahead(delta)
 	move_and_slide()
 
 func _show_deflect_effect(dir: Vector2):

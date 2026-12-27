@@ -151,4 +151,5 @@ shape = SubResource("CapsuleShape2D_c51xo")
 libraries/ = SubResource("AnimationLibrary_gskgj")
 autoplay = &"RESET"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=238636457]
+[node name="CameraFollow" type="RemoteTransform2D" parent="." unique_id=18145605]
+position = Vector2(-101, -152)
