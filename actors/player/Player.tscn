@@ -20,7 +20,7 @@ step = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/path = NodePath("Flipper/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -56,7 +56,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/path = NodePath("Flipper/Sprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -73,7 +73,7 @@ step = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/path = NodePath("Flipper/Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -109,7 +109,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/path = NodePath("Flipper/Sprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -128,14 +128,20 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=1669660616]
 script = ExtResource("1_wnvi2")
 
+[node name="Flipper" type="Node2D" parent="." unique_id=1932158153]
+
+[node name="Sprite2D" type="Sprite2D" parent="Flipper" unique_id=1217159378]
+position = Vector2(5, -64)
+texture = ExtResource("3_flecp")
+
+[node name="DeflectSprite" type="Sprite2D" parent="." unique_id=1231965734]
+position = Vector2(-63, -66)
+texture = ExtResource("5_c51xo")
+
 [node name="Vitality" type="Node" parent="." unique_id=722018200]
 script = ExtResource("2_wnvi2")
 posture_regen_floor = 20.0
 metadata/_custom_type_script = "uid://bi2m1hjcdql0t"
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1217159378]
-position = Vector2(5, -64)
-texture = ExtResource("3_flecp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1137631717]
 position = Vector2(0, -56)
@@ -144,9 +150,5 @@ shape = SubResource("CapsuleShape2D_c51xo")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148026643]
 libraries/ = SubResource("AnimationLibrary_gskgj")
 autoplay = &"RESET"
-
-[node name="DeflectSprite" type="Sprite2D" parent="." unique_id=1231965734]
-position = Vector2(-63, -66)
-texture = ExtResource("5_c51xo")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=238636457]

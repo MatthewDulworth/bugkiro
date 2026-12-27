@@ -5,7 +5,8 @@ extends CharacterBody2D
 # -----------------------------------------------
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var deflect_sprite: Sprite2D = $DeflectSprite
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite_flipper: Node2D = $Flipper
+@onready var sprite: Sprite2D = $Flipper/Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var vitality: Vitality = $Vitality
 @onready var camera: Camera2D = $Camera2D
@@ -152,9 +153,8 @@ func _handle_move(delta: float) -> void:
 	
 	# Sprite facing direction
 	if dir != 0 and facing != dir:
-		sprite.scale.x *= -1
-		sprite.position.x *= -1
 		facing = dir
+		sprite_flipper.scale.x *= -1
 	
 	var max_s = max_speed
 	var accel = ground_accel if dir else ground_deccel
