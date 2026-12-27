@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://edp7umjxjom7"]
 
 [ext_resource type="PackedScene" uid="uid://bn1qoa6lmnsfo" path="res://terrain/whitebox.tscn" id="1_72lju"]
+[ext_resource type="Texture2D" uid="uid://bcmfxxysxtpbq" path="res://assets/checker.png" id="1_ny0t1"]
 [ext_resource type="PackedScene" uid="uid://cq8q4bntaofog" path="res://actors/player/Player.tscn" id="2_lkjt4"]
 
 [node name="Test" type="Node2D" unique_id=1807605470]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1674369394]
+offset_left = -4077.0
+offset_top = -4832.0
+offset_right = 11663.0
+offset_bottom = 4997.0
+texture = ExtResource("1_ny0t1")
+stretch_mode = 1
 
 [node name="Terrain" type="Node2D" parent="." unique_id=323261794]
 
@@ -29,7 +38,7 @@ position = Vector2(3679, -342)
 box_size = Vector2(2000, 64)
 
 [node name="Whitebox9" parent="Terrain" unique_id=1949952700 instance=ExtResource("1_72lju")]
-position = Vector2(305, -1457)
+position = Vector2(305, -1757)
 box_size = Vector2(800, 2000)
 
 [node name="Whitebox4" parent="Terrain" unique_id=901213009 instance=ExtResource("1_72lju")]
