@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bq838b4gio0nx" path="res://assets/Idle.png" id="3_flecp"]
 [ext_resource type="Texture2D" uid="uid://wevt6vyjn3l5" path="res://assets/Curl.png" id="4_c51xo"]
 [ext_resource type="Texture2D" uid="uid://rppr7t7d4ffm" path="res://assets/arrow-left.png" id="5_c51xo"]
+[ext_resource type="Texture2D" uid="uid://clrp8wsu4kyqs" path="res://assets/IndicatorArrow.png" id="6_svriy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c51xo"]
 radius = 14.0
@@ -135,6 +136,7 @@ position = Vector2(5, -64)
 texture = ExtResource("3_flecp")
 
 [node name="DeflectSprite" type="Sprite2D" parent="." unique_id=1231965734]
+visible = false
 position = Vector2(-63, -66)
 texture = ExtResource("5_c51xo")
 
@@ -153,3 +155,7 @@ autoplay = &"RESET"
 
 [node name="CameraFollow" type="RemoteTransform2D" parent="." unique_id=18145605]
 position = Vector2(-101, -152)
+
+[node name="IndicatorArrow" type="Sprite2D" parent="." unique_id=870019496]
+position = Vector2(-39, -35)
+texture = ExtResource("6_svriy")

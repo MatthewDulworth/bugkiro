@@ -5,6 +5,7 @@ extends CharacterBody2D
 # -----------------------------------------------
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var deflect_sprite: Sprite2D = $DeflectSprite
+@onready var deflect_indicator: Sprite2D = $IndicatorArrow
 @onready var sprite_flipper: Node2D = $Flipper
 @onready var sprite: Sprite2D = $Flipper/Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -130,12 +131,35 @@ func _current_deflect_dir() -> Vector2:
 		return DirToVector[_HELD_DIRECTIONS[-1]]
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Remove dirs that aren't held
-	_HELD_DIRECTIONS = _HELD_DIRECTIONS.filter(func(dir): return event.is_action_pressed(dir))
-	# Add dirs that are held
-	for dir in Dirs:
-		if not _HELD_DIRECTIONS.has(dir) and event.is_action_pressed(dir):
-			_HELD_DIRECTIONS.push_back(dir)
+	if event is InputEventKey:
+		for dir in Dirs:
+			if event.is_action_pressed(dir):
+				_HELD_DIRECTIONS.erase(dir)
+				_HELD_DIRECTIONS.push_back(dir)
+			elif event.is_action_released(dir):
+				_HELD_DIRECTIONS.erase(dir)
+
+# ------------------------------------------------------------------------------
+# Process
+# ------------------------------------------------------------------------------
+func _process(_delta: float) -> void:
+	_update_deflect_indicator()
+	
+	
+func _update_deflect_indicator() -> void:
+	var dir = _current_deflect_dir()
+	
+	deflect_indicator.visible = dir != Vector2.ZERO
+		
+	deflect_indicator.position.x = 100 * dir.x
+	deflect_indicator.position.y = -50 + (150 * dir.y)
+	
+	if dir != Vector2.ZERO:
+		if abs(dir.x) > abs(dir.y):
+			deflect_indicator.rotation_degrees = 180 if dir.x > 0 else 0
+		else:
+			deflect_indicator.rotation_degrees = -90 if dir.y > 0 else 90
+
 
 # ------------------------------------------------------------------------------
 # Physics
@@ -146,12 +170,9 @@ func _physics_process(delta: float) -> void:
 		_curled = true
 		
 		if _deflect_cooldown_timer.time_left == 0 and _deflect_timer.time_left == 0:
-			var x = Input.get_axis("move_left", "move_right")
-			var y = Input.get_axis("move_down", "move_up")
-			_deflect_dir = Vector2(x, y)
-			
+			_deflect_dir = _current_deflect_dir()
 			_deflect_timer.start(deflect_active)
-			_show_deflect_effect(_deflect_dir)
+			#_show_deflect_effect(_deflect_dir)
 
 	elif Input.is_action_just_released("curl"):
 		_curled = false
