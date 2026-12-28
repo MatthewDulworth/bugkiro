@@ -127,6 +127,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1669660616]
+floor_snap_length = 16.0
 script = ExtResource("1_wnvi2")
 
 [node name="Flipper" type="Node2D" parent="." unique_id=1932158153]

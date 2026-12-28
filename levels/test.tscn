@@ -70,4 +70,3 @@ rotation = -2.0943952
 
 [node name="Player" parent="." unique_id=1669660616 instance=ExtResource("2_lkjt4")]
 position = Vector2(2, 634)
-floor_snap_length = 16.0

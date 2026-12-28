@@ -52,9 +52,11 @@ var _jump_released = false
 # -----------------------------------------------
 # Curl State
 # -----------------------------------------------
-var _curled = false
+var _curled := false
+var _rolling := false
+var _roll_dir := 1
 
-@onready var base_roll_speed: float = 1_500
+@export var base_roll_speed: float = 3_000
 
 # -----------------------------------------------
 # Combat State
@@ -165,33 +167,60 @@ func _update_deflect_indicator() -> void:
 # Physics
 # ------------------------------------------------------------------------------
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("curl"):
+	if not _curled and Input.is_action_just_pressed("curl"):
 		animation_player.play("Curl")
 		_curled = true
-		
-		if _deflect_cooldown_timer.time_left == 0 and _deflect_timer.time_left == 0:
-			_deflect_dir = _current_deflect_dir()
-			_deflect_timer.start(deflect_active)
-			#_show_deflect_effect(_deflect_dir)
+		_handle_deflect()
 
-	elif Input.is_action_just_released("curl"):
+	elif Input.is_action_just_released("curl") and not _rolling:
 		_curled = false
 		animation_player.play("RESET")
 	
-	_handle_move(delta)
+	check_begin_or_end_roll()
+	
+	if _rolling:
+		_handle_roll(delta)
+	else:
+		_handle_move(delta)
+
 	_handle_jump(delta)
 	_update_look_ahead(delta)
 	move_and_slide()
 
-func _show_deflect_effect(dir: Vector2):
-	deflect_sprite.position = Vector2(dir.x, dir.y - 32)
-	print (deflect_sprite.position)
-	deflect_sprite.modulate.a = 100
-	deflect_sprite.visible = true
+# -----------------------------------------------
+# Deflect
+# -----------------------------------------------
+func _handle_deflect():
+	if not _rolling and _deflect_cooldown_timer.time_left == 0 and _deflect_timer.time_left == 0:
+		_deflect_dir = _current_deflect_dir()
+		_deflect_timer.start(deflect_active)
+		_show_deflect_effect()
+	
+func _show_deflect_effect():
+	sprite.modulate = Color.BLUE
 	var tween = create_tween()
-	tween.tween_interval(deflect_active / 2)
-	tween.tween_property(deflect_sprite, "modulate:a", 0.0, deflect_active / 2)
-	tween.tween_callback(deflect_sprite.hide) 
+	tween.tween_interval(deflect_active / 3)
+	tween.tween_property(sprite, "modulate", Color.WHITE, deflect_active * 2/3)
+
+# -----------------------------------------------
+# Roll
+# -----------------------------------------------
+func check_begin_or_end_roll():
+	if not _rolling and _curled and is_on_floor() and get_floor_angle() > 0.05:
+		_rolling = true
+		var normal = get_floor_normal()
+		if normal.x < 0:
+			_roll_dir = -1
+		elif normal.x > 0:
+			_roll_dir = 1
+		
+	elif _rolling and is_on_wall():
+		_rolling = false
+		_curled = false
+		animation_player.play("RESET")
+
+func _handle_roll(delta: float):
+	velocity.x = move_toward(velocity.x, _roll_dir * base_roll_speed, ground_accel * delta)
 
 # -----------------------------------------------
 # Move
@@ -219,7 +248,6 @@ func _handle_move(delta: float) -> void:
 		accel *= turn_mult
 	
 	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
-
 
 # -----------------------------------------------
 # Jump
