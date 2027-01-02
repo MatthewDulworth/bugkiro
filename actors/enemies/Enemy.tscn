@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://edlurhlq6f7i"]
+
+[ext_resource type="Script" uid="uid://c37kq6snopd3e" path="res://actors/enemies/enemy.gd" id="1_28i27"]
+[ext_resource type="Script" uid="uid://bi2m1hjcdql0t" path="res://actors/vitality/vitality.gd" id="2_vipmd"]
+[ext_resource type="Texture2D" uid="uid://wevt6vyjn3l5" path="res://assets/Curl.png" id="3_6n16c"]
+[ext_resource type="PackedScene" uid="uid://dqibchpcybdmw" path="res://actors/enemies/detection/Detector.tscn" id="4_81re8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vipmd"]
+radius = 34.67
+
+[node name="Enemy" type="CharacterBody2D" unique_id=2093876104]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_28i27")
+
+[node name="Flipper" type="Node2D" parent="." unique_id=892867504]
+
+[node name="Sprite2D" type="Sprite2D" parent="Flipper" unique_id=1802838491]
+position = Vector2(-6, -64)
+texture = ExtResource("3_6n16c")
+
+[node name="Vitality" type="Node" parent="." unique_id=160557683]
+script = ExtResource("2_vipmd")
+posture_regen_floor = 20.0
+metadata/_custom_type_script = "uid://bi2m1hjcdql0t"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=647295305]
+position = Vector2(0, -35)
+shape = SubResource("CircleShape2D_vipmd")
+
+[node name="Detector" parent="." unique_id=314369763 instance=ExtResource("4_81re8")]
+position = Vector2(0, -35)

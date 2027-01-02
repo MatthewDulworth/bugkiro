@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bcmfxxysxtpbq" path="res://assets/checker.png" id="1_ny0t1"]
 [ext_resource type="PackedScene" uid="uid://cq8q4bntaofog" path="res://actors/player/Player.tscn" id="2_lkjt4"]
 [ext_resource type="PackedScene" uid="uid://dvp5wvt1bwcua" path="res://camera/Camera.tscn" id="3_r4e4k"]
+[ext_resource type="PackedScene" uid="uid://edlurhlq6f7i" path="res://actors/enemies/Enemy.tscn" id="4_pnvjf"]
 
 [node name="Test" type="Node2D" unique_id=1807605470]
 
@@ -67,6 +68,10 @@ box_size = Vector2(64, 2000)
 [node name="Camera" parent="." unique_id=35853240 instance=ExtResource("3_r4e4k")]
 position = Vector2(7.0000153, 355)
 rotation = -2.0943952
+
+[node name="Enemy" parent="." unique_id=2093876104 instance=ExtResource("4_pnvjf")]
+position = Vector2(1386, 628)
+facing = -1
 
 [node name="Player" parent="." unique_id=1669660616 instance=ExtResource("2_lkjt4")]
 position = Vector2(2, 634)

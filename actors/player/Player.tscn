@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://cq8q4bntaofog"]
 
 [ext_resource type="Script" uid="uid://d4ff3k33he6ci" path="res://actors/player/player.gd" id="1_wnvi2"]
+[ext_resource type="Shader" uid="uid://mtpjynmed473" path="res://actors/player/white_flash.gdshader" id="2_fd065"]
 [ext_resource type="Script" uid="uid://bi2m1hjcdql0t" path="res://actors/vitality/vitality.gd" id="2_wnvi2"]
 [ext_resource type="Texture2D" uid="uid://bq838b4gio0nx" path="res://assets/Idle.png" id="3_flecp"]
 [ext_resource type="Texture2D" uid="uid://wevt6vyjn3l5" path="res://assets/Curl.png" id="4_c51xo"]
 [ext_resource type="Texture2D" uid="uid://rppr7t7d4ffm" path="res://assets/arrow-left.png" id="5_c51xo"]
 [ext_resource type="Texture2D" uid="uid://clrp8wsu4kyqs" path="res://assets/IndicatorArrow.png" id="6_svriy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r4e4k"]
+shader = ExtResource("2_fd065")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c51xo"]
 radius = 14.0
@@ -126,13 +132,16 @@ _data = {
 &"RESET": SubResource("Animation_x8kxw")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1669660616]
+[node name="Player" type="CharacterBody2D" unique_id=1669660616 groups=["player"]]
+collision_layer = 2
+collision_mask = 5
 floor_snap_length = 16.0
 script = ExtResource("1_wnvi2")
 
 [node name="Flipper" type="Node2D" parent="." unique_id=1932158153]
 
 [node name="Sprite2D" type="Sprite2D" parent="Flipper" unique_id=1217159378]
+material = SubResource("ShaderMaterial_r4e4k")
 position = Vector2(5, -64)
 texture = ExtResource("3_flecp")
 

@@ -2,14 +2,17 @@
 
 [ext_resource type="Script" uid="uid://442sqyfwbdn0" path="res://terrain/whitebox.gd" id="1_wf8we"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2oisu"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8we"]
+size = Vector2(64, 64)
 
 [node name="Whitebox" type="StaticBody2D" unique_id=1097064719]
+collision_mask = 0
 script = ExtResource("1_wf8we")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=539226900]
-shape = SubResource("RectangleShape2D_2oisu")
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_wf8we")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=553423797]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 64.0
+offset_bottom = 64.0

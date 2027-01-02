@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 # -----------------------------------------------
@@ -57,6 +58,8 @@ var _rolling := false
 var _roll_dir := 1
 
 @export var base_roll_speed: float = 3_000
+
+var _flash_tween: Tween
 
 # -----------------------------------------------
 # Combat State
@@ -194,13 +197,24 @@ func _handle_deflect():
 	if not _rolling and _deflect_cooldown_timer.time_left == 0 and _deflect_timer.time_left == 0:
 		_deflect_dir = _current_deflect_dir()
 		_deflect_timer.start(deflect_active)
-		_show_deflect_effect()
+		#_show_deflect_effect()
+		flash_white(deflect_active)
 	
 func _show_deflect_effect():
-	sprite.modulate = Color.BLUE
+	sprite.modulate = Color(10, 10, 10)
 	var tween = create_tween()
 	tween.tween_interval(deflect_active / 3)
 	tween.tween_property(sprite, "modulate", Color.WHITE, deflect_active * 2/3)
+
+func flash_white(duration := 0.12) -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+	var mat := sprite.material as ShaderMaterial
+	if mat == null:
+		return
+	mat.set_shader_parameter("flash_amount", 1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(mat, "shader_parameter/flash_amount", 0.0, duration)
 
 # -----------------------------------------------
 # Roll
